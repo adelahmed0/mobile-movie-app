@@ -37,21 +37,24 @@ const Search = () => {
   }, [searchQuery]);
 
   useEffect(() => {
-    const trimmed = searchQuery.trim();
-    if (!trimmed || !Array.isArray(movies) || movies.length === 0) return;
+    // const trimmed = searchQuery.trim();
+    // if (!trimmed || !Array.isArray(movies) || movies.length === 0) return;
 
-    const trackSearch = async () => {
-      try {
-        const firstMovie = movies[0];
-        if (!firstMovie) return;
-        await updateSearchCount(trimmed, firstMovie);
-      } catch (err) {
-        console.error("Failed to track search:", err);
-      }
-    };
+    // const trackSearch = async () => {
+    //   try {
+    //     const firstMovie = movies[0];
+    //     if (!firstMovie) return;
+    //     await updateSearchCount(trimmed, firstMovie);
+    //   } catch (err) {
+    //     console.error("Failed to track search:", err);
+    //   }
+    // };
 
-    trackSearch();
-  }, [searchQuery, movies]);
+    // trackSearch();
+    if (movies?.length! > 0 && movies?.[0]) {
+      updateSearchCount(searchQuery, movies[0]);
+    }
+  }, [movies]);
 
   return (
     <View className="flex-1 bg-primary">
