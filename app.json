@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Movie Flix",
-    "slug": "mobile_movie_app",
+    "slug": "movie-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/logo.png",
@@ -17,7 +17,8 @@
         "foregroundImage": "./assets/images/logo.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.adelahmed0.movieapp"
     },
     "web": {
       "output": "static",
@@ -41,6 +42,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "9cdfb306-9d69-45e3-911d-5a43dcd835a1"
+      }
+    },
+    "owner": "adelahmed0"
   }
 }
