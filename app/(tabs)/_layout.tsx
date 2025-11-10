@@ -2,7 +2,7 @@ import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
 import { Tabs } from "expo-router";
 import React from "react";
-import { Image, ImageBackground, Text, View } from "react-native";
+import { Image, ImageBackground, Platform, Text, View } from "react-native";
 
 function TabIcon({ focused, icon, title }: any) {
   if (focused) {
@@ -41,7 +41,7 @@ const _layout = () => {
           backgroundColor: "#0F0D23",
           borderRadius: 50,
           marginHorizontal: 20,
-          marginBottom: 36,
+          marginBottom: Platform.OS === "android" ? 52 : 36,
           height: 50,
           position: "absolute",
           overflow: "hidden",
