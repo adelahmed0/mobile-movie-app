@@ -2,18 +2,35 @@
 
 import { Client, ID, Query, TablesDB } from "react-native-appwrite";
 
-const DATABASE_ID = process.env.EXPO_PUBLIC_APPWRITE_DATABASE_ID!;
-const client = new Client()
-  .setEndpoint(process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT!)
-  .setProject(process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID!);
+const DATABASE_ID = process.env.EXPO_PUBLIC_APPWRITE_DATABASE_ID;
+const APPWRITE_ENDPOINT = process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT;
+const APPWRITE_PROJECT_ID = process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID;
 
-const tables = new TablesDB(client);
+// Validate environment variables
+if (!APPWRITE_ENDPOINT || !APPWRITE_PROJECT_ID || !DATABASE_ID) {
+  console.warn(
+    "Appwrite environment variables are missing. Appwrite features will not work."
+  );
+}
+
+const client = APPWRITE_ENDPOINT && APPWRITE_PROJECT_ID
+  ? new Client()
+      .setEndpoint(APPWRITE_ENDPOINT)
+      .setProject(APPWRITE_PROJECT_ID)
+  : null;
+
+const tables = client ? new TablesDB(client) : null;
 const TABLE_ID = "metrics";
 const DEFAULT_POSTER_URL =
   "https://via.placeholder.com/500x750.png?text=No+Image";
 
 export const updateSearchCount = async (query: string, movie: Movie) => {
   try {
+    if (!client || !DATABASE_ID) {
+      console.warn("Appwrite is not configured. Skipping search count update.");
+      return;
+    }
+
     const normalizedQuery = query.trim();
     if (!normalizedQuery) return;
 
@@ -27,6 +44,8 @@ export const updateSearchCount = async (query: string, movie: Movie) => {
       title: movie.title,
       poster_url: posterUrl,
     };
+
+    if (!tables) return;
 
     const result = await tables.listRows({
       databaseId: DATABASE_ID,
@@ -58,7 +77,7 @@ export const updateSearchCount = async (query: string, movie: Movie) => {
     }
   } catch (error) {
     console.error("Error updating search count:", error);
-    throw error;
+    // Don't throw error to prevent app crash, just log it
   }
 };
 
@@ -66,6 +85,11 @@ export const getTrendingMovies = async (): Promise<
   TrendingMovie[] | undefined
 > => {
   try {
+    if (!client || !DATABASE_ID || !tables) {
+      console.warn("Appwrite is not configured. Returning empty trending movies.");
+      return undefined;
+    }
+
     const result = await tables.listRows({
       databaseId: DATABASE_ID,
       tableId: TABLE_ID,
@@ -74,6 +98,7 @@ export const getTrendingMovies = async (): Promise<
     return result.rows as unknown as TrendingMovie[];
   } catch (error) {
     console.error("Error getting trending movies:", error);
-    throw error;
+    // Return undefined instead of throwing to prevent app crash
+    return undefined;
   }
 };
